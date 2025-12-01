@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Text, TextInput, View } from "react-native";
 
@@ -16,7 +16,7 @@ export default function _screen() {
 
   useEffect(() => {
     if (user) {
-      router.replace("/home/");
+      router.replace("/home");
     }
   }, [user]);
 
@@ -25,10 +25,9 @@ export default function _screen() {
   return (
     <View style={globalStyles.container}>
       <Text style={globalStyles.title}>
-        simple-firestore-hooks expo example
+        Books Cadastrer
       </Text>
-      <Text>Before start: check Readme.md for setup details!</Text>
-      <Text>login with email: user@example.com, password: 123456</Text>
+      <Text>Sign in with your account:</Text>
 
       <TextInput
         style={globalStyles.input}
@@ -47,13 +46,24 @@ export default function _screen() {
         onPress={async () => {
           try {
             await login(email, password);
-            router.push("/home/");
+            router.push("/home");
           } catch (error: any) {
             Alert.alert("Login error", error.toString());
           }
         }}
         style={{ marginTop: 12 }}
       />
-    </View>
+
+      <Text style={[globalStyles.title, { marginTop: 12 }]}>
+        Not register?
+      </Text>
+      <Link href={"/register"}>
+        <Text style={{ color: '#007AFF' }}>
+          Create your account
+        </Text>
+      </Link>
+
+
+    </View >
   );
 }

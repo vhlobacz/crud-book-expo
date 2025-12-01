@@ -3,6 +3,7 @@ import { Alert, Text, View } from "react-native";
 
 import Book from "../types/Book";
 import StyledButton from "./StyledButton";
+import globalStyles from "@/styles/globalStyles";
 
 interface ViewBookProps {
   book: Book;
@@ -14,32 +15,35 @@ export default function ViewBook({ book, onDelete }: ViewBookProps) {
 
   return (
     <View
-      style={{ borderTopColor: "darkblue", borderTopWidth: 1, marginTop: 12 }}
+      style={{ borderTopColor: "#007AFF", borderTopWidth: 1, marginTop: 12 }}
     >
-      <Text>id: {book.id}</Text>
-      <Text>Title: {book.title}</Text>
+      <Text style={globalStyles.altTitle}>{book.title}</Text>
       <Text>Author: {book.author}</Text>
       <Text>Pages: {book.pages}</Text>
 
-      <View style={{ flexDirection: "row" }}>
+      <View style={{ flexDirection: "row", justifyContent: "space-around" }}>
         <StyledButton
-          title="View Book Details"
+          title="Edit"
+
           onPress={() => {
             if (book.id) {
-              router.push(`/home/${book.id}/`);
+              router.push(`/home/books/edit/${book.id}`);
             } else {
               Alert.alert(
                 "View error",
                 "cannot access book details because it does not have an id!"
               );
             }
+
           }}
-          style={{ width: "50%" }}
+
+          style={{ width: "40%", marginTop: 12 }}
         />
 
         <StyledButton
-          title="Delete"
+          title={"Delete"}
           onPress={() => {
+
             if (book.id) {
               Alert.alert("Delete Book", "Are you sure?", [
                 {
@@ -60,7 +64,7 @@ export default function ViewBook({ book, onDelete }: ViewBookProps) {
               );
             }
           }}
-          style={{ width: "50%", backgroundColor: "darkred" }}
+          style={{ width: "40%", backgroundColor: "#7261A3", marginTop: 12 }}
         />
       </View>
     </View>

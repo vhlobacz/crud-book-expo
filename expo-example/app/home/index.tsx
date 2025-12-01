@@ -1,6 +1,5 @@
-import { faker } from "@faker-js/faker";
-import { Stack } from "expo-router";
-import { Alert, FlatList, Text, View } from "react-native";
+import { router, Stack } from "expo-router";
+import { FlatList, Text, View } from "react-native";
 
 import HeaderRight from "../../components/HeaderRight";
 import Loading from "../../components/Loading";
@@ -23,23 +22,11 @@ export default function Home() {
         }}
       />
 
-      <Text style={globalStyles.title}>useCollection example</Text>
+      <Text style={globalStyles.title}>Check out our books!</Text>
 
       <StyledButton
-        title="Create book"
-        onPress={async () => {
-          try {
-            await create({
-              title: faker.lorem.words(4),
-              author: faker.name.fullName(),
-              pages: faker.datatype.number({ max: 1000 }),
-            });
-
-            await refreshData();
-          } catch (error: any) {
-            Alert.alert("Create Book error", error.toString());
-          }
-        }}
+        title="Create"
+        onPress={() => router.push("/home/books/create")}
       />
 
       {loading ? (
